@@ -5,11 +5,23 @@ public class Employee {
 	private String email;
 
     public Employee() {
+        this.ssn = "";
+        this.name = "";
+        this.email = "";
     }
+
+    public Employee(String name) {
+        this.ssn = "";
+        this.name = name;
+        this.email = "";
+    }
+
     public Employee(String name, String email) {
+        this.ssn = "";
         this.name = name;
         this.email = email;
     }
+
     public Employee(String ssn, String name, String email) {
         this.ssn = ssn;
         this.name = name;

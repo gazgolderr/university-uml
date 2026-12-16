@@ -72,15 +72,27 @@ public class University {
     }
 
     public static void listResearchAssociateProjects(ResearchAssociate researchAssociate) {
-        List<Project> projects = researchAssociate.getProjects();
-        for (Project proj : projects) {
+        List<Involvement> involvement = researchAssociate.getInvolvement();
+        for (Involvement inv : involvement) {
+            Project proj = inv.getProject();
             System.out.println("Проект: " + proj.getName());
             if (proj.isCompleted()) {
                 System.out.println("Статус: завершён.");
             } else {
                 int duration = proj.getDuration();
-                System.out.println("Статус: активен; длительность: " + duration);
+                System.out.println("Статус: активен; длительность (дни): " + duration);
             }
+        }
+    }
+
+    public static void printTaughtCourses(ResearchAssociate researchAssociate) {
+        String raName = researchAssociate.getName();
+        List<Course> raTaughtCourses = researchAssociate.getTaughtCourses();
+        System.out.println("\nЛектор: " + raName + ", к-во курсов: " + raTaughtCourses.size() + ".\n");
+        for (Course course : raTaughtCourses) {
+            System.out.println("Имя курса: " + course.getName());
+            System.out.println("Уникальный номер: " + course.getUniqueNumber());
+            System.out.println("Недельная нагрузка: " + course.getWeeklyDuration() + " часов.\n");
         }
     }
 
@@ -110,12 +122,18 @@ public class University {
         Project proj2 = new Project("Проект 2",
                 LocalDate.of(2025, 11, 11),
                 LocalDate.of(2027, 12, 12));
-        researchAssociate.addProject(proj1);
-        researchAssociate.addProject(proj2);
+        researchAssociate.involveInProject(proj1, 5);
+        researchAssociate.involveInProject(proj2, 55);
+
+        List<Involvement> involvement = researchAssociate.getInvolvement();
+        for (Involvement inv : involvement) {
+            System.out.println(inv);
+        }
+        System.out.println();
 
         listResearchAssociateProjects(researchAssociate);
-        
         System.out.println();
+        
         Course course1 = new Course("К-1", "Курс 1", 10);
         Course course2 = new Course("К-2", "Курс 2", 30);
         Course course3 = new Course("К-3", "Курс 3", 3);
@@ -124,13 +142,6 @@ public class University {
         researchAssociate.teachCourse(course2);
         researchAssociate.teachCourse(course3);
 
-        String raName = researchAssociate.getName();
-        List<Course> raTaughtCourses = researchAssociate.getTaughtCourses();
-        System.out.println("Лектор: " + raName + ", к-во курсов: " + raTaughtCourses.size() + ".\n");
-        for (Course course : raTaughtCourses) {
-            System.out.println("Имя курса: " + course.getName());
-            System.out.println("Уникальный номер: " + course.getUniqueNumber());
-            System.out.println("Недельная нагрузка: " + course.getWeeklyDuration() + " часов.\n");
-        }
+        printTaughtCourses(researchAssociate);
     }
 }
