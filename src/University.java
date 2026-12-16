@@ -56,18 +56,9 @@ public class University {
     }
 
     public static void printFaculties(University university) {
-        int facCount = 0;
-        for (Faculty fac : university.getFaculties()) {
-            ++facCount;
-            String facName = fac.getName();
-
-            Employee dean = fac.getDean();
-            String ssn = dean.getSsn();
-            String deanName = dean.getName();
-            String deanEmail = dean.getEmail();
-
-            System.out.println("Факультет №" + facCount + ":" + facName);
-            System.out.println("Декан: " + deanName + ", e-mail: " + deanEmail + ", SSN: " + ssn);
+        List<Faculty> currFaculties = university.getFaculties();
+        for (Faculty fac : currFaculties) {
+            System.out.println(fac);
         }
     }
 
@@ -101,13 +92,14 @@ public class University {
 
         Faculty csf = new Faculty("ФКН");
         university.addFaculty(csf);
+        printFaculties(university);
         Employee csfDean = new Employee("777-777", "Александр Абрамович Крыловецкий", "cs@vsu.ru");
         csf.setDean(csfDean);
 
         /* Output */
+        printFaculties(university);
         System.out.println("Университет: " + university.getName() + 
                 ", число сотрудников: " + university.getEmployeeCount());
-        printFaculties(university);
         
         System.out.println();
         ResearchAssociate researchAssociate = new ResearchAssociate(

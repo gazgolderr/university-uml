@@ -37,6 +37,10 @@ public class Faculty {
 
     @Override
     public String toString() {
-        return this.name;
+        if (this.dean != null) {
+            String deanData = this.dean.getName() + "; " + this.dean.getEmail() + ":" + this.dean.getSsn() + ".";
+            return "Факультет: " + this.name + ", декан: " + deanData;
+        }
+        return "Факультет: " + this.name + ", декан: null";
     }
 }
