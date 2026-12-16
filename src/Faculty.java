@@ -39,5 +39,4 @@ public class Faculty {
     public String toString() {
         return this.name;
     }
-
 }

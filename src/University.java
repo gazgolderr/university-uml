@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -5,6 +6,7 @@ public class University {
 
     private String name;
     private List<Faculty> faculties;
+    private List<Employee> employees;
 
     public University() {
         this.faculties = new ArrayList<>();
@@ -53,17 +55,7 @@ public class University {
         this.faculties.add(fac);
     }
 
-    public static void main(String[] args) {
-        University university = new University("ВГУ");
-
-        Faculty csf = new Faculty("ФКН");
-        university.addFaculty(csf);
-        Employee csfDean = new Employee("777-777", "Александр Абрамович Крыловецкий", "cs@vsu.ru");
-        csf.setDean(csfDean);
-
-        /* Output */
-        System.out.println("Университет: " + university.getName() + 
-                ", число сотрудников: " + university.getEmployeeCount());
+    public static void printFaculties(University university) {
         int facCount = 0;
         for (Faculty fac : university.getFaculties()) {
             ++facCount;
@@ -76,6 +68,69 @@ public class University {
 
             System.out.println("Факультет №" + facCount + ":" + facName);
             System.out.println("Декан: " + deanName + ", e-mail: " + deanEmail + ", SSN: " + ssn);
+        }
+    }
+
+    public static void listResearchAssociateProjects(ResearchAssociate researchAssociate) {
+        List<Project> projects = researchAssociate.getProjects();
+        for (Project proj : projects) {
+            System.out.println("Проект: " + proj.getName());
+            if (proj.isCompleted()) {
+                System.out.println("Статус: завершён.");
+            } else {
+                int duration = proj.getDuration();
+                System.out.println("Статус: активен; длительность: " + duration);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        University university = new University("ВГУ");
+
+        Faculty csf = new Faculty("ФКН");
+        university.addFaculty(csf);
+        Employee csfDean = new Employee("777-777", "Александр Абрамович Крыловецкий", "cs@vsu.ru");
+        csf.setDean(csfDean);
+
+        /* Output */
+        System.out.println("Университет: " + university.getName() + 
+                ", число сотрудников: " + university.getEmployeeCount());
+        printFaculties(university);
+        
+        System.out.println();
+        ResearchAssociate researchAssociate = new ResearchAssociate(
+                "111-111",
+                "Сергеев Сергей Сергеевич",
+                "sss@vsu.ru"
+                );
+
+        Project proj1 = new Project("Проект 1",
+                LocalDate.of(2026, 11, 11),
+                LocalDate.of(2026, 12, 12));
+        Project proj2 = new Project("Проект 2",
+                LocalDate.of(2025, 11, 11),
+                LocalDate.of(2027, 12, 12));
+        researchAssociate.addProject(proj1);
+        researchAssociate.addProject(proj2);
+
+        listResearchAssociateProjects(researchAssociate);
+        
+        System.out.println();
+        Course course1 = new Course("К-1", "Курс 1", 10);
+        Course course2 = new Course("К-2", "Курс 2", 30);
+        Course course3 = new Course("К-3", "Курс 3", 3);
+
+        researchAssociate.teachCourse(course1);
+        researchAssociate.teachCourse(course2);
+        researchAssociate.teachCourse(course3);
+
+        String raName = researchAssociate.getName();
+        List<Course> raTaughtCourses = researchAssociate.getTaughtCourses();
+        System.out.println("Лектор: " + raName + ", к-во курсов: " + raTaughtCourses.size() + ".\n");
+        for (Course course : raTaughtCourses) {
+            System.out.println("Имя курса: " + course.getName());
+            System.out.println("Уникальный номер: " + course.getUniqueNumber());
+            System.out.println("Недельная нагрузка: " + course.getWeeklyDuration() + " часов.\n");
         }
     }
 }
